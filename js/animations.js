@@ -68,30 +68,31 @@ function initAnimations() {
     });
   });
 
-  /* ---------- 4 · Tesis: cadena con pin + scrub ---------- */
+  /* ---------- 4 · Tesis: cadena encendida al entrar (sin pin) ---------- */
   var chain = document.getElementById("chain");
   if (chain) {
     var nodes = chain.querySelectorAll(".chain-node");
     var links = chain.querySelectorAll(".chain-link .chain-path");
     var tlChain = gsap.timeline({
-      scrollTrigger: { trigger: "#tesis", start: "top top", end: "+=1900", pin: true, scrub: 0.6 }
+      scrollTrigger: { trigger: "#tesis", start: "top 60%", once: true }
     });
     nodes.forEach(function (node, i) {
+      var t0 = i * 0.55;
       tlChain.fromTo(node, { autoAlpha: 0.25, scale: 0.92, y: 18 },
-        { autoAlpha: 1, scale: 1, y: 0, duration: 0.55, ease: "power2.out" }, i * 1.05);
+        { autoAlpha: 1, scale: 1, y: 0, duration: 0.45, ease: "power2.out" }, t0);
       tlChain.to(node.querySelector(".icon"), {
-        color: i === nodes.length - 1 ? "#EF4444" : "#F59E0B", duration: 0.3
-      }, i * 1.05 + 0.2);
+        color: i === nodes.length - 1 ? "#EF4444" : "#F59E0B", duration: 0.25
+      }, t0 + 0.15);
       tlChain.to(node, {
         borderColor: i === nodes.length - 1 ? "rgba(239,68,68,0.8)" : "rgba(245,158,11,0.7)",
         boxShadow: i === nodes.length - 1 ? "0 0 30px rgba(239,68,68,0.25)" : "0 0 26px rgba(245,158,11,0.18)",
-        duration: 0.3
-      }, i * 1.05 + 0.2);
+        duration: 0.25
+      }, t0 + 0.15);
       if (links[i]) {
-        tlChain.fromTo(links[i], { drawSVG: "0%" }, { drawSVG: "100%", duration: 0.6, ease: "none" }, i * 1.05 + 0.55);
+        tlChain.fromTo(links[i], { drawSVG: "0%" }, { drawSVG: "100%", duration: 0.4, ease: "power1.inOut" }, t0 + 0.3);
       }
     });
-    tlChain.from(".tesis-footnote", { autoAlpha: 0, y: 20, duration: 0.6 }, ">-0.1");
+    tlChain.from(".tesis-footnote", { autoAlpha: 0, y: 20, duration: 0.5 }, ">-0.1");
   }
 
   /* ---------- 5 · Gráficas: montaje perezoso ---------- */
@@ -133,45 +134,8 @@ function initAnimations() {
       .from(paths, { drawSVG: "0%", duration: 0.45, stagger: 0.15, ease: "power1.inOut" }, 0.25);
   });
 
-  /* ---------- 9 · Colapso de geolocalización (pin + scrub) ---------- */
-  var geoNum = document.getElementById("geo-collapse");
-  if (geoNum) {
-    var GEO_FROM = OLIST.limpieza.geoAntes, GEO_TO = OLIST.limpieza.geoDespues;
-    var fmtGeo = new Intl.NumberFormat("es-MX");
-    var geo = { p: 0 };
-    var tlGeo = gsap.timeline({
-      scrollTrigger: { trigger: "#geo-pin", start: "top top", end: "+=1600", pin: true, scrub: 0.5 }
-    });
-    tlGeo.to(geo, {
-      p: 1, duration: 3, ease: "none",
-      onUpdate: function () {
-        // interpolación logarítmica: el colapso se siente exponencial
-        var v = GEO_FROM * Math.pow(GEO_TO / GEO_FROM, geo.p);
-        geoNum.textContent = fmtGeo.format(Math.round(v));
-      }
-    }, 0);
-    tlGeo.to(geoNum, { scale: 0.82, transformOrigin: "center", duration: 3, ease: "power1.inOut" }, 0);
-    tlGeo.to("#geo-stamp", { autoAlpha: 1, scale: 1, rotate: -4, duration: 0.7, ease: "back.out(2.2)" }, 2.45);
-  }
-
-  /* ---------- 10 · Pipeline de limpieza ---------- */
-  var pipeline = document.getElementById("pipeline");
-  if (pipeline) {
-    gsap.from("#pipe-line", {
-      drawSVG: "0%", ease: "none",
-      scrollTrigger: { trigger: pipeline, start: "top 75%", end: "bottom 70%", scrub: 0.5 }
-    });
-    pipeline.querySelectorAll(".pipe-step").forEach(function (step) {
-      gsap.from(step, {
-        autoAlpha: 0, x: 36, duration: 0.7, ease: "power2.out",
-        scrollTrigger: { trigger: step, start: "top 82%", once: true }
-      });
-      gsap.from(step.querySelector(".pipe-dot"), {
-        scale: 0, transformOrigin: "center", duration: 0.45, ease: "back.out(3)",
-        scrollTrigger: { trigger: step, start: "top 82%", once: true }
-      });
-    });
-  }
+  /* ---------- 9/10 · El pipeline y el banner de geolocalización usan
+       los reveals genéricos (.reveal / .reveal-stagger) y counters ---------- */
 
   /* ---------- 11 · Diagrama de joins ---------- */
   var joinSvg = document.getElementById("join-svg");
@@ -187,30 +151,11 @@ function initAnimations() {
       }, 0.4);
   }
 
-  /* ---------- 12 · Bóveda: 7 pasos con pin ---------- */
-  var vault = document.getElementById("vault-pin");
+  /* ---------- 12 · Protección: enmascaramiento en vivo (las cards
+       usan el reveal genérico; el scramble corre mientras la sección
+       está en pantalla) ---------- */
+  var vault = document.getElementById("proteccion");
   if (vault) {
-    var steps = vault.querySelectorAll(".vault-step");
-    var vpDots = vault.querySelectorAll(".vp-dot");
-    var STEP_LEN = 1.0, FADE = 0.32;
-    var tlVault = gsap.timeline({
-      scrollTrigger: {
-        trigger: vault, start: "top top",
-        end: "+=" + (steps.length * 620), pin: true, scrub: 0.5
-      }
-    });
-    steps.forEach(function (step, i) {
-      var t0 = i * STEP_LEN;
-      tlVault.fromTo(step, { autoAlpha: 0, y: 46, scale: 0.97 },
-        { autoAlpha: 1, y: 0, scale: 1, duration: FADE, ease: "power2.out" }, t0);
-      if (i < steps.length - 1) {
-        tlVault.to(step, { autoAlpha: 0, y: -42, scale: 0.97, duration: FADE, ease: "power2.in" }, t0 + STEP_LEN - FADE);
-      }
-      tlVault.to(vpDots[i], { backgroundColor: "#A78BFA", scale: 1.35, duration: 0.12 }, t0);
-      if (i > 0) tlVault.to(vpDots[i - 1], { backgroundColor: "rgba(255,255,255,0.15)", scale: 1, duration: 0.12 }, t0);
-    });
-
-    // enmascaramiento en vivo (loop mientras la bóveda está en pantalla)
     var scrambleEl = document.getElementById("scramble-id");
     if (scrambleEl) {
       var realId = scrambleEl.getAttribute("data-scramble");
@@ -254,28 +199,8 @@ function initAnimations() {
         scrollTrigger: { trigger: "#balanza", start: "top 88%", end: "center 45%", scrub: 0.6 } });
   }
 
-  /* ---------- 14 · Linaje: paneo horizontal con pin ---------- */
-  var lineagePin = document.getElementById("linaje-pin");
-  var lineageTrack = document.getElementById("lineage-track");
-  if (lineagePin && lineageTrack) {
-    var buildLineage = function () {
-      var distance = lineageTrack.scrollWidth - window.innerWidth;
-      if (distance <= 40) return;   // pantallas anchas o móvil: sin pin
-      var tlLin = gsap.timeline({
-        scrollTrigger: {
-          trigger: lineagePin, start: "top top",
-          end: "+=" + (distance + 400), pin: true, scrub: 0.6,
-          invalidateOnRefresh: true
-        }
-      });
-      tlLin.to(lineageTrack, { x: function () { return -(lineageTrack.scrollWidth - window.innerWidth); }, ease: "none", duration: 10 }, 0);
-      tlLin.fromTo("#lineage-path", { drawSVG: "0%" }, { drawSVG: "100%", ease: "none", duration: 10 }, 0);
-      gsap.utils.toArray(".lstage").forEach(function (st, i) {
-        tlLin.from(st, { autoAlpha: 0.15, y: 44, scale: 0.94, duration: 1.1, ease: "power2.out" }, i * 1.55);
-      });
-    };
-    buildLineage();
-  }
+  /* ---------- 14 · Linaje: las etapas usan el reveal-stagger genérico
+       (cuadrícula en una sola vista, sin pin) ---------- */
 
   /* ---------- 15 · Anti-drift: verificación en cascada ---------- */
   var driftList = document.getElementById("drift-list");

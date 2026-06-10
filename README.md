@@ -39,9 +39,8 @@ y visita `http://localhost:8123`.
 
 ## Cómo se navega
 
-- **Scroll** = avanzar la narrativa (las secciones con "pin" — tesis, colapso de
-  geolocalización, bóveda de protección y linaje — se quedan fijas mientras avanza
-  la animación interna; sigue scrolleando).
+- **Scroll** = avanzar la narrativa. Cada bloque (fase o subfase) cabe en una
+  pantalla (verificado a 1366×768): un "slide" por vista, sin scroll largo.
 - Puntos a la derecha = saltar de sección.
 - Barra superior = progreso global.
 - `prefers-reduced-motion` activado → versión estática accesible.

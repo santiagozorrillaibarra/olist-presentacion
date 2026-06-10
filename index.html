@@ -123,7 +123,7 @@
       <span class="mega-num"><span class="num" data-count="6.77" data-decimals="2">0</span><span class="mega-unit">%</span></span>
       <span class="mega-label">de los pedidos llega tarde — <span class="num" data-count="6346">0</span> pedidos que destruyen reputación</span>
     </div>
-    <div class="grid-2">
+    <div class="grid-charts">
       <div class="card chart-card">
         <h4>La reseña según la puntualidad</h4>
         <div class="chart" data-chart="resenas" role="img" aria-label="Reseña promedio: 4.29 si llega a tiempo, 2.27 si llega tarde"></div>
@@ -172,10 +172,10 @@
   <div class="block">
     <h2 class="section-title">La propuesta: una plataforma, dos motores</h2>
     <p class="lead center">Cuatro capas analíticas —descriptiva, diagnóstica, predictiva y prescriptiva— recorridas en paralelo por dos motores que se alimentan entre sí.</p>
-    <div class="grid-2 motors">
+    <div class="grid-3 motors">
       <div class="card motor-card">
         <div class="motor-head"><span class="motor-tag motor-tag--red">Motor A</span><h3>Abandono de vendedores</h3></div>
-        <p class="motor-sub">Regresión logística calibrada · predice vendedores con ≥90 días sin vender</p>
+        <p class="motor-sub">Regresión logística calibrada · vendedores con ≥90 días sin vender</p>
         <div class="chart chart--gauge" data-chart="gaugeA" role="img" aria-label="AUC del Motor A: 0.785"></div>
         <div class="chip-row">
           <span class="chip">umbral 0.438</span><span class="chip">recall 0.93</span><span class="chip">precisión 0.58</span><span class="chip">Brier 0.193</span>
@@ -183,22 +183,22 @@
       </div>
       <div class="card motor-card">
         <div class="motor-head"><span class="motor-tag motor-tag--amber">Motor B</span><h3>Entrega tardía</h3></div>
-        <p class="motor-sub">Gradient Boosting calibrado · predice pedidos que llegarán después de lo prometido</p>
+        <p class="motor-sub">Gradient Boosting calibrado · pedidos que llegarán después de lo prometido</p>
         <div class="chart chart--gauge" data-chart="gaugeB" role="img" aria-label="AUC del Motor B: 0.780"></div>
         <div class="chip-row">
-          <span class="chip">Brier 0.057 (muy calibrado)</span><span class="chip">AUC temporal 0.693</span><span class="chip">prevalencia 6.8%</span>
+          <span class="chip">Brier 0.057</span><span class="chip">AUC temporal 0.693</span><span class="chip">prevalencia 6.8%</span>
         </div>
       </div>
-    </div>
-    <div class="grid-2">
-      <div class="card honesty-card reveal">
-        <h4><svg viewBox="0 0 24 24" class="icon-inline" aria-hidden="true"><path d="M12 9v5m0 3v.1M4.5 19h15L12 5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Decisión de honestidad académica</h4>
-        <p>Existía un objetivo alternativo con <strong>AUC 0.933</strong>… y lo <strong>rechazamos</strong>: era <em>leakage</em> (se explicaba solo por antigüedad y volumen). Elegimos el objetivo honesto de 90 días — AUC más bajo, pero defendible y accionable.</p>
-      </div>
-      <div class="card chart-card reveal">
-        <h4>Qué pesa en el Motor B (importancia de variables)</h4>
-        <div class="chart" data-chart="featB" role="img" aria-label="Variables más importantes del Motor B: mes del año y días estimados de entrega"></div>
-        <p class="chart-note">La prueba de integración: las probabilidades del Motor B <strong>mejoran</strong> al Motor A (ΔAUC +0.0015). Quitar B degrada A — los motores están realmente conectados.</p>
+      <div class="motor-side">
+        <div class="card honesty-card reveal">
+          <h4><svg viewBox="0 0 24 24" class="icon-inline" aria-hidden="true"><path d="M12 9v5m0 3v.1M4.5 19h15L12 5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Honestidad académica</h4>
+          <p>Rechazamos un objetivo con <strong>AUC 0.933</strong> por <em>leakage</em>. Elegimos el objetivo honesto de 90 días — más bajo, pero defendible.</p>
+        </div>
+        <div class="card chart-card reveal">
+          <h4>Qué pesa en el Motor B</h4>
+          <div class="chart chart--small" data-chart="featB" role="img" aria-label="Variables más importantes del Motor B: mes del año y días estimados de entrega"></div>
+          <p class="chart-note">Prueba de integración: B <strong>mejora</strong> a A (ΔAUC +0.0015) — los motores están realmente conectados.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -227,7 +227,7 @@
   </div>
 
   <!-- 1.6 Arquitectura de la solución -->
-  <div class="block">
+  <div class="block" id="arquitectura">
     <h2 class="section-title">Arquitectura de la solución</h2>
     <div class="grid-2">
       <div class="card reveal">
@@ -285,7 +285,6 @@
       <div class="card usecase"><span class="uc-tag">UC-2</span><h4>Gestión de entregas</h4><p>Logística filtra los 3,808 pedidos de alto riesgo: 47% se salva ajustando la promesa; el resto se escala al transportista.</p></div>
       <div class="card usecase"><span class="uc-tag">UC-3</span><h4>Dirección y análisis</h4><p>Dirección consulta el mapa, simula escenarios y le pregunta al agente — con la garantía de que toda cifra sale de los datos.</p></div>
     </div>
-    <h3 class="sub-title">El caso de negocio en números</h3>
     <div class="fin-stats">
       <div class="fin-stat"><span class="fin-num">R$ <span class="num" data-count="500" data-suffix=" mil">0</span></span><span class="fin-label">inversión única</span></div>
       <div class="fin-stat"><span class="fin-num">R$ <span class="num" data-count="1.2" data-decimals="1" data-suffix=" M">0</span></span><span class="fin-label">beneficio anual</span></div>
@@ -318,15 +317,12 @@
     <p class="section-kicker">02 · Calidad de datos</p>
     <h2 class="section-title">Nueve datasets crudos, un estándar de confianza</h2>
     <div class="inv-grid reveal-stagger" id="inventario-grid"><!-- cards generadas por JS desde OLIST.inventario --></div>
-  </div>
-
-  <!-- Momento estrella: colapso de geolocalización -->
-  <div class="block block--pin" id="geo-pin">
-    <div class="geo-stage">
-      <p class="geo-label">filas de geolocalización</p>
-      <div class="geo-num" id="geo-collapse">1,000,163</div>
-      <div class="geo-stamp" id="geo-stamp"><span>−98.1%</span> mediana por código postal</div>
-      <canvas id="particles-geo" class="particles particles--local" aria-hidden="true"></canvas>
+    <div class="geo-banner reveal" role="img" aria-label="La tabla de geolocalización se redujo de 1,000,163 a 19,015 filas, un 98.1 por ciento menos">
+      <span class="geo-banner-label">Geolocalización</span>
+      <span class="geo-banner-num"><span class="num" data-count="1000163">0</span></span>
+      <svg class="geo-arrow" viewBox="0 0 48 24" aria-hidden="true"><path d="M4 12 H38 M32 5 L42 12 L32 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span class="geo-banner-num geo-banner-num--to"><span class="num" data-count="19015">0</span></span>
+      <span class="geo-banner-text"><strong>−98.1%</strong> · agregada a la mediana por código postal</span>
     </div>
   </div>
 
@@ -351,16 +347,15 @@
 
   <div class="block">
     <h2 class="section-title">El pipeline de limpieza, paso a paso</h2>
-    <div class="pipeline" id="pipeline">
-      <svg class="pipe-rail" viewBox="0 0 4 100" preserveAspectRatio="none" aria-hidden="true"><path id="pipe-line" d="M2 0 V100" stroke="currentColor" stroke-width="3" fill="none"/></svg>
-      <div class="pipe-step"><span class="pipe-dot"></span><h4>1 · Corrección de tipos</h4><p>Las 8 columnas de fecha pasaron de texto a <code>datetime</code>; códigos postales como categóricos (un número que no suma).</p></div>
-      <div class="pipe-step"><span class="pipe-dot"></span><h4>2 · Manejo de nulos</h4><p>Imputación solo donde es defendible (2 pesos); etiquetado explícito en el resto. Nada se rellena «por estética».</p></div>
-      <div class="pipe-step"><span class="pipe-dot"></span><h4>3 · Normalización y estandarización</h4><p>Ciudades a minúsculas, sin acentos ni espacios dobles (<code>unidecode</code>); montos y distancias en unidades consistentes.</p></div>
-      <div class="pipe-step"><span class="pipe-dot"></span><h4>4 · Duplicados</h4><p><strong>−1,057 reseñas duplicadas</strong> (se conserva la más reciente); garantía de una reseña por pedido (−243 adicionales).</p></div>
-      <div class="pipe-step"><span class="pipe-dot"></span><h4>5 · Outliers: marcar, no borrar</h4><p>Con criterio k = 3 × IQR: <strong>4,074</strong> precios, <strong>5,538</strong> fletes y <strong>3,073</strong> pesos atípicos — <strong>marcados</strong> con bandera, jamás eliminados. Un pedido de R$ 6,000 es información, no ruido.</p></div>
-      <div class="pipe-step"><span class="pipe-dot"></span><h4>6 · Errores tipográficos</h4><p><strong>3 ciudades de vendedor corregidas</strong> (p. ej. «sao  paulo» → «sao paulo») tras la normalización de texto.</p></div>
-      <div class="pipe-step"><span class="pipe-dot"></span><h4>7 · Correlaciones y multicolinealidad</h4><p>Matriz de correlación del EDA: precio ↔ flete ↔ peso correlacionados → en los modelos se controló la redundancia (p. ej. <code>log</code> de volumen en lugar de conteos crudos).</p></div>
-      <div class="pipe-step"><span class="pipe-dot"></span><h4>8 · Validaciones a la medida</h4><p>Fechas en secuencia lógica (compra ≤ aprobación ≤ envío ≤ entrega), códigos postales contra el catálogo de geolocalización, montos no negativos.</p></div>
+    <div class="pipeline-grid reveal-stagger" id="pipeline">
+      <div class="card pipe-card"><span class="pipe-num">1</span><div><h4>Corrección de tipos</h4><p>Las 8 columnas de fecha pasaron de texto a <code>datetime</code>; códigos postales como categóricos.</p></div></div>
+      <div class="card pipe-card"><span class="pipe-num">2</span><div><h4>Manejo de nulos</h4><p>Imputación solo donde es defendible (2 pesos); etiquetado explícito en el resto.</p></div></div>
+      <div class="card pipe-card"><span class="pipe-num">3</span><div><h4>Normalización y estandarización</h4><p>Ciudades a minúsculas, sin acentos ni espacios dobles; unidades consistentes.</p></div></div>
+      <div class="card pipe-card"><span class="pipe-num">4</span><div><h4>Duplicados</h4><p><strong>−1,057 reseñas duplicadas</strong> (se conserva la más reciente); una reseña por pedido (−243 más).</p></div></div>
+      <div class="card pipe-card"><span class="pipe-num">5</span><div><h4>Outliers: marcar, no borrar</h4><p>k = 3 × IQR: <strong>4,074</strong> precios, <strong>5,538</strong> fletes y <strong>3,073</strong> pesos — <strong>marcados</strong>, jamás eliminados.</p></div></div>
+      <div class="card pipe-card"><span class="pipe-num">6</span><div><h4>Errores tipográficos</h4><p><strong>3 ciudades de vendedor corregidas</strong> (p. ej. «sao&nbsp;&nbsp;paulo» → «sao paulo»).</p></div></div>
+      <div class="card pipe-card"><span class="pipe-num">7</span><div><h4>Correlaciones y multicolinealidad</h4><p>Precio ↔ flete ↔ peso correlacionados → se controló la redundancia en los modelos.</p></div></div>
+      <div class="card pipe-card"><span class="pipe-num">8</span><div><h4>Validaciones a la medida</h4><p>Fechas en secuencia lógica (compra ≤ aprobación ≤ envío ≤ entrega), CPs contra catálogo, montos no negativos.</p></div></div>
     </div>
   </div>
 
@@ -400,58 +395,44 @@
   <div class="block">
     <p class="section-kicker">03 · Protección de datos</p>
     <h2 class="section-title">Los datos como una bóveda</h2>
-    <p class="lead center">Siete mecanismos aplicados a lo largo del ciclo de vida del dato — desde la fuente anonimizada hasta el despliegue en producción.</p>
-  </div>
-
-  <div class="block block--pin" id="vault-pin">
-    <div class="vault-stage">
-      <div class="vault-step" data-vault="0">
-        <svg viewBox="0 0 24 24" class="icon icon--big" aria-hidden="true"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 20a7 7 0 0114 0M2.5 12.5l19-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <h3>1 · Identificación de información sensible</h3>
-        <p>Inventario de riesgo sobre los 9 datasets: identidades de vendedores y clientes, códigos postales,
-        comentarios libres de reseñas (pueden contener nombres y teléfonos) y montos de pago. Cada campo se clasificó
-        antes de decidir su tratamiento.</p>
+    <p class="lead">Siete mecanismos aplicados a lo largo del ciclo de vida del dato — desde la fuente anonimizada hasta el despliegue en producción.</p>
+    <div class="vault-grid reveal-stagger">
+      <div class="card vault-card">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 20a7 7 0 0114 0M2.5 12.5l19-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h4>1 · Información sensible</h4>
+        <p>Inventario de riesgo sobre los 9 datasets: identidades, códigos postales, comentarios libres (pueden contener nombres y teléfonos) y montos. Cada campo se clasificó antes de decidir su tratamiento.</p>
       </div>
-      <div class="vault-step" data-vault="1">
-        <svg viewBox="0 0 24 24" class="icon icon--big" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-        <h3>2 · Enmascaramiento</h3>
-        <p>Las identidades viven como <strong>hashes irreversibles</strong> — la fuente llega anonimizada (nombres ficticios
-        de Game of Thrones para tiendas) y la plataforma nunca des-anonimiza:</p>
+      <div class="card vault-card">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <h4>2 · Enmascaramiento</h4>
+        <p>Las identidades viven como <strong>hashes irreversibles</strong> — la fuente llega anonimizada y la plataforma nunca des-anonimiza:</p>
         <div class="scramble-demo"><code id="scramble-id" data-scramble="3442f8959a84dea7ee197c632cb2df15">vendedor_id</code></div>
       </div>
-      <div class="vault-step" data-vault="2">
-        <svg viewBox="0 0 24 24" class="icon icon--big" aria-hidden="true"><path d="M12 3v18M12 7l-4-2m4 2l4-2M12 13l-5-2.5M12 13l5-2.5M12 19l-4-2m4 2l4-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <h3>3 · Poda de datos (data pruning)</h3>
-        <p>Solo viaja lo necesario: el catálogo de geolocalización pasó de <strong>1,000,163 a 19,015 filas</strong> (mediana
-        por código postal) y los textos libres de reseñas <strong>no se cargan</strong> a la plataforma — solo la calificación numérica.</p>
+      <div class="card vault-card">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 3v18M12 7l-4-2m4 2l4-2M12 13l-5-2.5M12 13l5-2.5M12 19l-4-2m4 2l4-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h4>3 · Poda (data pruning)</h4>
+        <p>Solo viaja lo necesario: geolocalización de <strong>1,000,163 → 19,015 filas</strong> y los textos libres de reseñas <strong>no se cargan</strong> — solo la calificación numérica.</p>
       </div>
-      <div class="vault-step" data-vault="3">
-        <svg viewBox="0 0 24 24" class="icon icon--big" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 3v18M16 3v18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-        <h3>4 · Tejido de datos (data fabric)</h3>
-        <p>Una capa única de acceso: los 14 artefactos certificados se sirven desde un solo punto
-        (<code>backend/data/</code>) con rutas de solo lectura. Ningún consumidor toca los archivos fuente — todos ven
-        la misma versión validada del dato.</p>
+      <div class="card vault-card">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 3v18M16 3v18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <h4>4 · Tejido de datos (fabric)</h4>
+        <p>Capa única de acceso: los 14 artefactos certificados se sirven desde un solo punto en <strong>solo lectura</strong> — todos ven la misma versión validada del dato.</p>
       </div>
-      <div class="vault-step" data-vault="4">
-        <svg viewBox="0 0 24 24" class="icon icon--big" aria-hidden="true"><path d="M6 4h12v7c0 4.5-2.7 7.5-6 9-3.3-1.5-6-4.5-6-9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 11.5l2 2 4-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>5 · Recorte de datos (trimming)</h3>
-        <p>Las columnas que no aportan al análisis se excluyen de las tablas canónicas: de 52 columnas crudas
-        a las estrictamente necesarias por motor. Menos superficie expuesta = menos riesgo.</p>
+      <div class="card vault-card">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M6 4h12v7c0 4.5-2.7 7.5-6 9-3.3-1.5-6-4.5-6-9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 11.5l2 2 4-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h4>5 · Recorte (trimming)</h4>
+        <p>De 52 columnas crudas a las estrictamente necesarias por motor. Menos superficie expuesta = menos riesgo.</p>
       </div>
-      <div class="vault-step" data-vault="5">
-        <svg viewBox="0 0 24 24" class="icon icon--big" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 13.2V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <h3>6 · Encripción</h3>
-        <p>Todo el tráfico viaja por <strong>HTTPS/TLS</strong> (Render y Vercel); la clave del agente de IA vive como
-        <strong>secreto del servidor</strong> — nunca en el repositorio, nunca en el navegador del visitante.</p>
+      <div class="card vault-card">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 13.2V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h4>6 · Encripción</h4>
+        <p>Todo el tráfico por <strong>HTTPS/TLS</strong>; la clave del agente de IA vive como <strong>secreto del servidor</strong> — nunca en el repositorio ni en el navegador del visitante.</p>
       </div>
-      <div class="vault-step" data-vault="6">
-        <svg viewBox="0 0 24 24" class="icon icon--big" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="4" width="7" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-        <h3>7 · Separación de datos</h3>
-        <p>Tres ambientes aislados: <strong>crudo</strong> (solo análisis local), <strong>limpio</strong> (capa canónica) y
-        <strong>servicio</strong> (los 14 artefactos del despliegue). Los datos crudos y este repositorio de trabajo
-        <strong>jamás se publican</strong> — el único repo público es la plataforma.</p>
+      <div class="card vault-card">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="4" width="7" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <h4>7 · Separación de datos</h4>
+        <p>Tres ambientes aislados: <strong>crudo</strong> (solo análisis local), <strong>limpio</strong> (capa canónica) y <strong>servicio</strong> (despliegue). Los datos crudos <strong>jamás se publican</strong>.</p>
       </div>
-      <div class="vault-progress" aria-hidden="true"><span class="vp-dot" data-vp="0"></span><span class="vp-dot" data-vp="1"></span><span class="vp-dot" data-vp="2"></span><span class="vp-dot" data-vp="3"></span><span class="vp-dot" data-vp="4"></span><span class="vp-dot" data-vp="5"></span><span class="vp-dot" data-vp="6"></span></div>
     </div>
   </div>
 </section>
@@ -537,12 +518,8 @@
   <div class="block">
     <p class="section-kicker">05 · Trazabilidad y linaje de datos</p>
     <h2 class="section-title">Cada cifra puede rastrearse hasta su origen</h2>
-    <p class="lead center">El linaje completo, de los CSVs crudos a la plataforma en producción. Desplázate para recorrerlo →</p>
-  </div>
-
-  <div class="lineage-pin" id="linaje-pin">
-    <div class="lineage-track" id="lineage-track">
-      <svg class="lineage-rail" preserveAspectRatio="none" viewBox="0 0 2400 8" aria-hidden="true"><path id="lineage-path" d="M0 4 H2400" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+    <p class="lead">El linaje completo: de los CSVs crudos a la plataforma en producción.</p>
+    <div class="lineage-grid reveal-stagger" id="lineage-grid">
       <div class="lstage" data-stage="1">
         <span class="lstage-phase">Fase 1 · Origen</span>
         <h3>9 CSVs crudos</h3>
@@ -570,7 +547,7 @@
       <div class="lstage" data-stage="5">
         <span class="lstage-phase">Fase 5 · Prescriptivo</span>
         <h3>Cola de acciones</h3>
-        <p><span class="num-inline">370</span> vendedores · <span class="num-inline">7</span> acciones · <span class="num-inline">1,794</span> pedidos salvables</p>
+        <p><span class="num-inline">370</span> vendedores · <span class="num-inline">7</span> acciones · <span class="num-inline">1,794</span> salvables</p>
         <span class="lstage-foot">determinístico y auditable, sin IA</span>
       </div>
       <div class="lstage" data-stage="6">

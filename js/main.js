@@ -115,8 +115,6 @@
       var fmt = new Intl.NumberFormat("es-MX", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
       el.textContent = (el.dataset.prefix || "") + fmt.format(parseFloat(el.dataset.count)) + (el.dataset.suffix || "");
     });
-    var geo = document.getElementById("geo-collapse");
-    if (geo) geo.textContent = fmtMX.format(OLIST.limpieza.geoDespues);
     document.querySelectorAll(".drift-ok").forEach(function (el) { el.style.opacity = 1; });
     Charts.mountAll();
   }
@@ -138,7 +136,6 @@
 
     initParticles("particles-hero");
     initParticles("particles-cierre", { color: "126, 231, 210", density: 17000 });
-    initParticles("particles-geo", { color: "94, 234, 212", density: 20000, maxDist: 110 });
 
     if (reduced) {
       staticFallback();
