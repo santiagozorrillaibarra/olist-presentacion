@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist Analytics — Del retraso a la retención</title>
+<meta name="description" content="Presentación del proyecto de analítica end-to-end sobre el marketplace Olist (2016–2018): caso de negocio, calidad de datos, protección, ética y linaje.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070B14'/%3E%3Cpath d='M7 22 L13 14 L18 18 L25 8' stroke='%232DD4BF' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+
+<!-- Barra de progreso global -->
+<div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+<!-- Navegación por puntos -->
+<nav class="dot-nav" aria-label="Secciones de la presentación">
+  <a href="#hero"       data-dot="hero"       class="dot" aria-label="Inicio"><span class="dot-label">Inicio</span></a>
+  <a href="#negocio"    data-dot="negocio"    class="dot" aria-label="Caso de negocio"><span class="dot-label">1 · Negocio</span></a>
+  <a href="#datos"      data-dot="datos"      class="dot" aria-label="Calidad de datos"><span class="dot-label">2 · Datos</span></a>
+  <a href="#proteccion" data-dot="proteccion" class="dot" aria-label="Protección de datos"><span class="dot-label">3 · Protección</span></a>
+  <a href="#etica"      data-dot="etica"      class="dot" aria-label="Ética"><span class="dot-label">4 · Ética</span></a>
+  <a href="#linaje"     data-dot="linaje"     class="dot" aria-label="Trazabilidad y linaje"><span class="dot-label">5 · Linaje</span></a>
+  <a href="#cierre"     data-dot="cierre"     class="dot" aria-label="Cierre"><span class="dot-label">Cierre</span></a>
+</nav>
+
+<div id="smooth-wrapper">
+<div id="smooth-content">
+
+<!-- ════════════════════ S0 · HERO ════════════════════ -->
+<section class="panel hero" id="hero" data-bg="assets/img/higgsfield-hero.webp">
+  <canvas id="particles-hero" class="particles" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="hero-kicker reveal">Proyecto de analítica end-to-end · Marketplace brasileño · 2016–2018</p>
+    <h1 class="hero-title" id="hero-title">Olist Analytics<br><em>Del retraso a la retención</em></h1>
+    <p class="hero-sub reveal">Una plataforma, dos motores predictivos y cuatro capas analíticas<br>para que los vendedores no abandonen el marketplace.</p>
+    <div class="hero-stats">
+      <div class="hstat"><span class="num" data-count="99441">0</span><span class="hstat-label">pedidos</span></div>
+      <div class="hstat"><span class="num" data-count="3095">0</span><span class="hstat-label">vendedores</span></div>
+      <div class="hstat"><span class="num" data-count="9">0</span><span class="hstat-label">datasets</span></div>
+      <div class="hstat"><span class="num" data-count="1000163">0</span><span class="hstat-label">filas de geolocalización</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span></span></div>
+</section>
+
+<!-- ════════════════════ S0.5 · LA TESIS ════════════════════ -->
+<section class="panel tesis" id="tesis">
+  <div class="tesis-inner">
+    <p class="section-kicker">La tesis central del proyecto</p>
+    <h2 class="tesis-title">Una sola cadena explica el negocio</h2>
+    <div class="chain" id="chain">
+      <div class="chain-node" data-chain="1">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <h3>Entrega tarde</h3><p>El pedido llega después de la fecha prometida</p>
+      </div>
+      <svg class="chain-link" viewBox="0 0 80 24" aria-hidden="true"><path class="chain-path" d="M4 12 H64 M58 5 L68 12 L58 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="chain-node" data-chain="2">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <h3>Reseña mala</h3><p>La calificación cae <strong class="accent-amber"><span class="num" data-count="2.02" data-decimals="2" data-prefix="−">0</span>&nbsp;estrellas</strong></p>
+      </div>
+      <svg class="chain-link" viewBox="0 0 80 24" aria-hidden="true"><path class="chain-path" d="M4 12 H64 M58 5 L68 12 L58 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="chain-node" data-chain="3">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8 3 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="scale(1,-1) translate(0,-24)"/></svg>
+        <h3>Menos ventas</h3><p>La reputación del vendedor se desploma</p>
+      </div>
+      <svg class="chain-link" viewBox="0 0 80 24" aria-hidden="true"><path class="chain-path" d="M4 12 H64 M58 5 L68 12 L58 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="chain-node chain-node--danger" data-chain="4">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 3a6 6 0 016 6c0 4-6 12-6 12S6 13 6 9a6 6 0 016-6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 9l6 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h3>Abandono</h3><p>El vendedor deja la plataforma</p>
+      </div>
+    </div>
+    <p class="tesis-footnote reveal">Cumplir la fecha prometida pesa más que la velocidad absoluta de entrega.<br>Esta cadena —descubierta en el análisis exploratorio— une los dos motores del proyecto.</p>
+  </div>
+</section>
+
+<!-- ════════════════════ S1 · CASO DE NEGOCIO ════════════════════ -->
+<section class="panel section" id="negocio" data-accent="blue" data-bg="assets/img/higgsfield-network.webp">
+
+  <!-- 1.1 Organización -->
+  <div class="block">
+    <p class="section-kicker">01 · Caso de negocio</p>
+    <h2 class="section-title">La organización</h2>
+    <div class="cols">
+      <div class="col-text">
+        <p class="lead"><strong>Olist</strong> es un <em>e-commerce enabler</em> brasileño: un SaaS que conecta a miles de
+        vendedores locales con los grandes marketplaces del país. Olist no opera bodegas —
+        <strong>cada vendedor envía directamente</strong> al cliente final.</p>
+        <p>Su modelo de negocio vive o muere con una condición: que los vendedores
+        <strong>vendan, sean rentables y se queden</strong>. El dataset público cubre 2016–2018 con
+        identidades anonimizadas.</p>
+        <div class="stat-row">
+          <div class="stat"><span class="num" data-count="3095">0</span><span>vendedores</span></div>
+          <div class="stat"><span class="num" data-count="99441">0</span><span>clientes</span></div>
+          <div class="stat"><span class="num" data-count="27">0</span><span>estados de Brasil</span></div>
+          <div class="stat"><span class="num" data-count="71">0</span><span>categorías de producto</span></div>
+        </div>
+      </div>
+      <div class="col-visual">
+        <svg viewBox="0 0 220 230" class="brasil" id="brasil-svg" role="img" aria-label="Mapa estilizado de Brasil">
+          <path id="brasil-outline" d="M75,25 C90,12 115,10 128,22 L145,30 C165,38 185,55 188,75 C190,92 182,108 172,118 C165,132 150,148 138,158 C128,170 118,185 108,200 L100,212 C94,205 96,192 92,182 C80,175 70,165 64,150 C50,140 42,125 40,108 C30,95 28,75 38,60 C48,42 60,32 75,25 Z"
+                fill="rgba(59,130,246,.06)" stroke="rgba(59,130,246,.55)" stroke-width="1.5"/>
+          <g class="brasil-dots">
+            <circle cx="128" cy="150" r="5" class="bdot bdot--big"/><text x="136" y="154" class="blabel">SP · 70% de vendedores</text>
+            <circle cx="150" cy="138" r="3.5" class="bdot"/><text x="157" y="141" class="blabel">RJ</text>
+            <circle cx="178" cy="96" r="3.5" class="bdot bdot--warn"/><text x="160" y="88" class="blabel blabel--warn">AL · 20.8% tarde</text>
+            <circle cx="140" cy="48" r="3" class="bdot"/><text x="147" y="51" class="blabel">MA</text>
+            <circle cx="62" cy="72" r="3" class="bdot"/><text x="69" y="75" class="blabel">AM</text>
+            <circle cx="99" cy="196" r="3" class="bdot"/><text x="106" y="199" class="blabel">RS</text>
+            <circle cx="118" cy="112" r="3" class="bdot"/><text x="125" y="115" class="blabel">DF</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.2 Problema / oportunidad -->
+  <div class="block block--pin" id="problema-pin">
+    <h2 class="section-title">El problema que resolvemos</h2>
+    <p class="lead center">La gestión es <strong>reactiva</strong>: Olist se entera de que un vendedor está en problemas cuando ya se fue.<br>Los datos muestran exactamente dónde empieza la fuga.</p>
+    <div class="mega-stat">
+      <span class="mega-num"><span class="num" data-count="6.77" data-decimals="2">0</span><span class="mega-unit">%</span></span>
+      <span class="mega-label">de los pedidos llega tarde — <span class="num" data-count="6346">0</span> pedidos que destruyen reputación</span>
+    </div>
+    <div class="grid-2">
+      <div class="card chart-card">
+        <h4>La reseña según la puntualidad</h4>
+        <div class="chart" data-chart="resenas" role="img" aria-label="Reseña promedio: 4.29 si llega a tiempo, 2.27 si llega tarde"></div>
+        <p class="chart-note">Llegar tarde cuesta <strong class="accent-amber">−2.02 estrellas</strong>. Correlación puntualidad ↔ reseña: <strong>ρ = 0.38</strong> (p &lt; 10⁻⁴⁴).</p>
+      </div>
+      <div class="card chart-card">
+        <h4>Probabilidad de reseña mala (≤ 2★)</h4>
+        <div class="chart" data-chart="malas" role="img" aria-label="62.4% de reseñas malas si llega tarde contra 9.2% si llega a tiempo"></div>
+        <p class="chart-note">Un pedido tarde es <strong class="accent-amber">6.8× más propenso</strong> a recibir una reseña destructiva.</p>
+      </div>
+      <div class="card chart-card">
+        <h4>Concentración del negocio (curva de Lorenz)</h4>
+        <div class="chart" data-chart="lorenz" role="img" aria-label="Curva de Lorenz de concentración de ventas entre vendedores, Gini 0.792"></div>
+        <p class="chart-note">Gini <strong>0.792</strong> — el top-100 de vendedores concentra <strong>45.06%</strong> de las ventas. Perder a los grandes es catastrófico; los chicos (18% vende una sola vez) se van en silencio.</p>
+      </div>
+      <div class="card chart-card">
+        <h4>Dónde duele más (peores estados, % tarde)</h4>
+        <div class="chart" data-chart="estados" role="img" aria-label="Estados con más retraso: Alagoas 20.8%, Maranhão 17.1%, Sergipe 15%"></div>
+        <p class="chart-note">El Nordeste triplica el promedio nacional de retraso: el problema tiene geografía.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.3 Objetivos -->
+  <div class="block">
+    <h2 class="section-title">Objetivos del proyecto</h2>
+    <div class="cols">
+      <div class="obj-col reveal-stagger">
+        <h3 class="obj-head">Funcionales</h3>
+        <div class="card obj-card"><span class="obj-num">F1</span>Predecir qué vendedores dejarán de vender en los próximos 90 días.</div>
+        <div class="card obj-card"><span class="obj-num">F2</span>Predecir qué pedidos llegarán tarde antes de que ocurra.</div>
+        <div class="card obj-card"><span class="obj-num">F3</span>Recomendar acciones concretas de un catálogo cerrado y auditable.</div>
+        <div class="card obj-card"><span class="obj-num">F4</span>Entregar todo en una plataforma web con simulador, mapa y agente conversacional.</div>
+      </div>
+      <div class="obj-col reveal-stagger">
+        <h3 class="obj-head">No funcionales</h3>
+        <div class="card obj-card"><span class="obj-num">N1</span>Honestidad: ninguna cifra inventada; todo lo simulado se etiqueta como tal.</div>
+        <div class="card obj-card"><span class="obj-num">N2</span>Probabilidades calibradas (que un 70% signifique 70% real).</div>
+        <div class="card obj-card"><span class="obj-num">N3</span>Lectura sola sobre las fases anteriores: la plataforma nunca reentrena ni altera datos.</div>
+        <div class="card obj-card"><span class="obj-num">N4</span>Lenguaje claro en español, accesible para usuarios no técnicos.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.4 Propuesta de solución -->
+  <div class="block">
+    <h2 class="section-title">La propuesta: una plataforma, dos motores</h2>
+    <p class="lead center">Cuatro capas analíticas —descriptiva, diagnóstica, predictiva y prescriptiva— recorridas en paralelo por dos motores que se alimentan entre sí.</p>
+    <div class="grid-2 motors">
+      <div class="card motor-card">
+        <div class="motor-head"><span class="motor-tag motor-tag--red">Motor A</span><h3>Abandono de vendedores</h3></div>
+        <p class="motor-sub">Regresión logística calibrada · predice vendedores con ≥90 días sin vender</p>
+        <div class="chart chart--gauge" data-chart="gaugeA" role="img" aria-label="AUC del Motor A: 0.785"></div>
+        <div class="chip-row">
+          <span class="chip">umbral 0.438</span><span class="chip">recall 0.93</span><span class="chip">precisión 0.58</span><span class="chip">Brier 0.193</span>
+        </div>
+      </div>
+      <div class="card motor-card">
+        <div class="motor-head"><span class="motor-tag motor-tag--amber">Motor B</span><h3>Entrega tardía</h3></div>
+        <p class="motor-sub">Gradient Boosting calibrado · predice pedidos que llegarán después de lo prometido</p>
+        <div class="chart chart--gauge" data-chart="gaugeB" role="img" aria-label="AUC del Motor B: 0.780"></div>
+        <div class="chip-row">
+          <span class="chip">Brier 0.057 (muy calibrado)</span><span class="chip">AUC temporal 0.693</span><span class="chip">prevalencia 6.8%</span>
+        </div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card honesty-card reveal">
+        <h4><svg viewBox="0 0 24 24" class="icon-inline" aria-hidden="true"><path d="M12 9v5m0 3v.1M4.5 19h15L12 5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Decisión de honestidad académica</h4>
+        <p>Existía un objetivo alternativo con <strong>AUC 0.933</strong>… y lo <strong>rechazamos</strong>: era <em>leakage</em> (se explicaba solo por antigüedad y volumen). Elegimos el objetivo honesto de 90 días — AUC más bajo, pero defendible y accionable.</p>
+      </div>
+      <div class="card chart-card reveal">
+        <h4>Qué pesa en el Motor B (importancia de variables)</h4>
+        <div class="chart" data-chart="featB" role="img" aria-label="Variables más importantes del Motor B: mes del año y días estimados de entrega"></div>
+        <p class="chart-note">La prueba de integración: las probabilidades del Motor B <strong>mejoran</strong> al Motor A (ΔAUC +0.0015). Quitar B degrada A — los motores están realmente conectados.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.5 Palancas de valor -->
+  <div class="block">
+    <h2 class="section-title">Palancas de valor</h2>
+    <div class="grid-4 reveal-stagger">
+      <div class="card lever-card">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0112 6.3 5.4 5.4 0 0121.3 12C19 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <h4>Retención proactiva</h4><p>Detectar el riesgo de abandono <em>antes</em> de la fuga y actuar con la acción de mayor retorno.</p>
+      </div>
+      <div class="card lever-card">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 12h14M5 12l4-4m-4 4l4 4M19 5v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h4>Entregas recuperables</h4><p><span class="num" data-count="1794">0</span> pedidos de alto riesgo se salvan con solo ajustar el margen de la promesa de entrega.</p>
+      </div>
+      <div class="card lever-card">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 19V5m0 14h16M8 16v-5m4 5V8m4 8v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h4>Priorización por ROI</h4><p>Cada intervención se ordena por impacto × valor del vendedor ÷ costo del esfuerzo.</p>
+      </div>
+      <div class="card lever-card">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M8 10h8m-8 4h5M12 3a8.5 8.5 0 018.5 8.5c0 4.7-3.8 8.5-8.5 8.5-1.2 0-2.4-.3-3.4-.7L4 21l1.7-4.1A8.4 8.4 0 013.5 11.5 8.5 8.5 0 0112 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h4>Decisiones con evidencia</h4><p>Un agente conversacional <em>grounded</em> que solo lee datos reales — nunca inventa cifras.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.6 Arquitectura de la solución -->
+  <div class="block">
+    <h2 class="section-title">Arquitectura de la solución</h2>
+    <div class="grid-2">
+      <div class="card reveal">
+        <h4>Gap analysis — de dónde venimos, a dónde llegamos</h4>
+        <table class="gap-table">
+          <thead><tr><th></th><th>Antes</th><th>Después</th></tr></thead>
+          <tbody>
+            <tr><td>Gestión</td><td>Reactiva: se actúa tras la fuga</td><td>Proactiva: riesgo anticipado 90 días</td></tr>
+            <tr><td>Entregas</td><td>El retraso se descubre con la queja</td><td>Probabilidad de retraso por pedido</td></tr>
+            <tr><td>Decisiones</td><td>Intuición y hojas de cálculo</td><td>Catálogo cerrado de 7 acciones con ROI</td></tr>
+            <tr><td>Acceso</td><td>Datos dispersos en 9 archivos</td><td>Plataforma web con simulador y agente</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card reveal">
+        <h4>Matriz de riesgo del proyecto</h4>
+        <div class="risk-matrix" role="img" aria-label="Matriz de riesgo de dos por dos: probabilidad contra impacto">
+          <span class="rm-axis rm-axis--y">Impacto →</span>
+          <span class="rm-axis rm-axis--x">Probabilidad →</span>
+          <div class="rm-cell rm-cell--low"><span class="rm-head">Bajo / Baja</span><span class="rm-item" data-risk>Cold start del servidor gratuito</span></div>
+          <div class="rm-cell rm-cell--mid"><span class="rm-head">Alto / Baja</span><span class="rm-item" data-risk>Drift de los datos de origen</span><span class="rm-item" data-risk>Incompatibilidad de modelos serializados</span></div>
+          <div class="rm-cell rm-cell--mid"><span class="rm-head">Bajo / Alta</span><span class="rm-item" data-risk>Jerga técnica que aleja al usuario</span></div>
+          <div class="rm-cell rm-cell--high"><span class="rm-head">Alto / Alta</span><span class="rm-item" data-risk>Leakage en el objetivo del modelo</span><span class="rm-item" data-risk>Cifras no auditables ante el comité</span></div>
+        </div>
+        <p class="chart-note">Los dos riesgos críticos se mitigaron con el rechazo del objetivo con leakage y la validación de linaje al arranque.</p>
+      </div>
+      <div class="card reveal">
+        <h4>Criterios de aceptación</h4>
+        <ul class="checklist" data-checklist>
+          <li><svg viewBox="0 0 24 24" class="check" aria-hidden="true"><path class="check-path" d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>AUC ≥ 0.75 en ambos motores con probabilidades calibradas</li>
+          <li><svg viewBox="0 0 24 24" class="check" aria-hidden="true"><path class="check-path" d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>El Motor B debe mejorar al Motor A (prueba de integración)</li>
+          <li><svg viewBox="0 0 24 24" class="check" aria-hidden="true"><path class="check-path" d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Toda recomendación proviene del catálogo cerrado de 7 acciones</li>
+          <li><svg viewBox="0 0 24 24" class="check" aria-hidden="true"><path class="check-path" d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>La plataforma arranca solo si el linaje de datos valida (anti-drift)</li>
+          <li><svg viewBox="0 0 24 24" class="check" aria-hidden="true"><path class="check-path" d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Interfaz 100% en español y sin jerga técnica</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h4>Indicadores de éxito</h4>
+        <div class="kpi-grid">
+          <div class="kpi"><span class="kpi-val"><span class="num" data-count="0.785" data-decimals="3">0</span></span><span class="kpi-label">AUC Motor A (meta ≥ 0.75)</span></div>
+          <div class="kpi"><span class="kpi-val"><span class="num" data-count="0.780" data-decimals="3">0</span></span><span class="kpi-label">AUC Motor B (meta ≥ 0.75)</span></div>
+          <div class="kpi"><span class="kpi-val">≤ <span class="num" data-count="10">0</span> pp</span><span class="kpi-label">brecha de recall entre regiones</span></div>
+          <div class="kpi"><span class="kpi-val">100%</span><span class="kpi-label">validación de linaje al arranque</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.7 Evaluación técnica y financiera -->
+  <div class="block" id="finanzas">
+    <h2 class="section-title">Evaluación técnica y financiera</h2>
+    <h3 class="sub-title">Casos de uso</h3>
+    <div class="grid-3 reveal-stagger">
+      <div class="card usecase"><span class="uc-tag">UC-1</span><h4>Retención de vendedores</h4><p>El equipo comercial abre la cola priorizada cada lunes: 370 vendedores ordenados por retorno esperado, cada uno con su acción recomendada.</p></div>
+      <div class="card usecase"><span class="uc-tag">UC-2</span><h4>Gestión de entregas</h4><p>Logística filtra los 3,808 pedidos de alto riesgo: 47% se salva ajustando la promesa; el resto se escala al transportista.</p></div>
+      <div class="card usecase"><span class="uc-tag">UC-3</span><h4>Dirección y análisis</h4><p>Dirección consulta el mapa, simula escenarios y le pregunta al agente — con la garantía de que toda cifra sale de los datos.</p></div>
+    </div>
+    <h3 class="sub-title">El caso de negocio en números</h3>
+    <div class="fin-stats">
+      <div class="fin-stat"><span class="fin-num">R$ <span class="num" data-count="500" data-suffix=" mil">0</span></span><span class="fin-label">inversión única</span></div>
+      <div class="fin-stat"><span class="fin-num">R$ <span class="num" data-count="1.2" data-decimals="1" data-suffix=" M">0</span></span><span class="fin-label">beneficio anual</span></div>
+      <div class="fin-stat fin-stat--hero"><span class="fin-num"><span class="num" data-count="140">0</span><span class="mega-unit">%</span></span><span class="fin-label">ROI en el primer año</span></div>
+      <div class="fin-stat"><span class="fin-num"><span class="num" data-count="5">0</span> meses</span><span class="fin-label">payback</span></div>
+      <div class="fin-stat"><span class="fin-num">R$ <span class="num" data-count="3.1" data-decimals="1" data-suffix=" M">0</span></span><span class="fin-label">beneficio neto a 3 años</span></div>
+    </div>
+    <div class="grid-2">
+      <div class="card chart-card">
+        <h4>De la inversión al beneficio (año 1)</h4>
+        <div class="chart" data-chart="waterfall" role="img" aria-label="Cascada financiera: inversión de 500 mil reales contra beneficios de 1.2 millones"></div>
+      </div>
+      <div class="card chart-card">
+        <h4>Flujo acumulado — el cruce a positivo</h4>
+        <div class="chart" data-chart="payback" role="img" aria-label="Flujo de caja acumulado que cruza a positivo en el mes 5"></div>
+      </div>
+    </div>
+    <div class="card exec-card reveal">
+      <h4>Reporte ejecutivo — en una frase</h4>
+      <p class="exec-line">«Con una inversión de <strong>R$ 500 mil</strong>, Olist pasa de descubrir la fuga de vendedores a <strong>anticiparla 90 días</strong>,
+      protege <strong>R$ 1.2 M anuales</strong> en ventas y entregas, y recupera la inversión en <strong>5 meses</strong> —
+      con modelos auditables, calibrados y desplegados en producción.»</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ S2 · CALIDAD DE DATOS ════════════════════ -->
+<section class="panel section" id="datos" data-accent="teal" data-bg="assets/img/higgsfield-pipes.webp">
+  <div class="block">
+    <p class="section-kicker">02 · Calidad de datos</p>
+    <h2 class="section-title">Nueve datasets crudos, un estándar de confianza</h2>
+    <div class="inv-grid reveal-stagger" id="inventario-grid"><!-- cards generadas por JS desde OLIST.inventario --></div>
+  </div>
+
+  <!-- Momento estrella: colapso de geolocalización -->
+  <div class="block block--pin" id="geo-pin">
+    <div class="geo-stage">
+      <p class="geo-label">filas de geolocalización</p>
+      <div class="geo-num" id="geo-collapse">1,000,163</div>
+      <div class="geo-stamp" id="geo-stamp"><span>−98.1%</span> mediana por código postal</div>
+      <canvas id="particles-geo" class="particles particles--local" aria-hidden="true"></canvas>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 class="section-title">Valores faltantes: medir antes de tocar</h2>
+    <div class="grid-2">
+      <div class="card chart-card">
+        <h4>Nulos por campo (datasets crudos)</h4>
+        <div class="chart chart--tall" data-chart="nulos" role="img" aria-label="Nulos por campo: títulos de reseña 88.3%, mensajes 58.7%, fechas de entrega 2.98%"></div>
+      </div>
+      <div class="col-text">
+        <p class="lead">Cada nulo recibió un tratamiento <strong>explícito y documentado</strong>:</p>
+        <ul class="treat-list reveal-stagger">
+          <li><strong>2,965 fechas de entrega vacías</strong> → no son errores: son pedidos no entregados. Se derivó la bandera <code>is_delivered</code>.</li>
+          <li><strong>610 categorías de producto</strong> → etiquetadas <code>desconocida</code>, nunca adivinadas.</li>
+          <li><strong>2 pesos de producto</strong> → imputados con la media de su categoría.</li>
+          <li><strong>87,656 títulos de reseña (88.3%)</strong> → vacío esperado: el título es opcional. Se conserva.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 class="section-title">El pipeline de limpieza, paso a paso</h2>
+    <div class="pipeline" id="pipeline">
+      <svg class="pipe-rail" viewBox="0 0 4 100" preserveAspectRatio="none" aria-hidden="true"><path id="pipe-line" d="M2 0 V100" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+      <div class="pipe-step"><span class="pipe-dot"></span><h4>1 · Corrección de tipos</h4><p>Las 8 columnas de fecha pasaron de texto a <code>datetime</code>; códigos postales como categóricos (un número que no suma).</p></div>
+      <div class="pipe-step"><span class="pipe-dot"></span><h4>2 · Manejo de nulos</h4><p>Imputación solo donde es defendible (2 pesos); etiquetado explícito en el resto. Nada se rellena «por estética».</p></div>
+      <div class="pipe-step"><span class="pipe-dot"></span><h4>3 · Normalización y estandarización</h4><p>Ciudades a minúsculas, sin acentos ni espacios dobles (<code>unidecode</code>); montos y distancias en unidades consistentes.</p></div>
+      <div class="pipe-step"><span class="pipe-dot"></span><h4>4 · Duplicados</h4><p><strong>−1,057 reseñas duplicadas</strong> (se conserva la más reciente); garantía de una reseña por pedido (−243 adicionales).</p></div>
+      <div class="pipe-step"><span class="pipe-dot"></span><h4>5 · Outliers: marcar, no borrar</h4><p>Con criterio k = 3 × IQR: <strong>4,074</strong> precios, <strong>5,538</strong> fletes y <strong>3,073</strong> pesos atípicos — <strong>marcados</strong> con bandera, jamás eliminados. Un pedido de R$ 6,000 es información, no ruido.</p></div>
+      <div class="pipe-step"><span class="pipe-dot"></span><h4>6 · Errores tipográficos</h4><p><strong>3 ciudades de vendedor corregidas</strong> (p. ej. «sao  paulo» → «sao paulo») tras la normalización de texto.</p></div>
+      <div class="pipe-step"><span class="pipe-dot"></span><h4>7 · Correlaciones y multicolinealidad</h4><p>Matriz de correlación del EDA: precio ↔ flete ↔ peso correlacionados → en los modelos se controló la redundancia (p. ej. <code>log</code> de volumen en lugar de conteos crudos).</p></div>
+      <div class="pipe-step"><span class="pipe-dot"></span><h4>8 · Validaciones a la medida</h4><p>Fechas en secuencia lógica (compra ≤ aprobación ≤ envío ≤ entrega), códigos postales contra el catálogo de geolocalización, montos no negativos.</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 class="section-title">Unificación de tablas con integridad referencial</h2>
+    <div class="cols">
+      <div class="col-visual">
+        <svg viewBox="0 0 460 300" class="join-svg" id="join-svg" role="img" aria-label="Diagrama de uniones left join alrededor de la tabla de pedidos">
+          <g class="join-box join-box--center"><rect x="180" y="125" width="100" height="50" rx="10"/><text x="230" y="155">pedidos</text></g>
+          <g class="join-box"><rect x="20" y="20" width="110" height="44" rx="10"/><text x="75" y="47">artículos</text></g>
+          <g class="join-box"><rect x="330" y="20" width="110" height="44" rx="10"/><text x="385" y="47">pagos</text></g>
+          <g class="join-box"><rect x="20" y="236" width="110" height="44" rx="10"/><text x="75" y="263">reseñas</text></g>
+          <g class="join-box"><rect x="330" y="236" width="110" height="44" rx="10"/><text x="385" y="263">clientes</text></g>
+          <g class="join-box"><rect x="20" y="128" width="110" height="44" rx="10"/><text x="75" y="155">vendedores</text></g>
+          <g class="join-box"><rect x="330" y="128" width="110" height="44" rx="10"/><text x="385" y="155">geolocalización</text></g>
+          <path class="join-arrow" d="M130 50 Q170 70 195 122"/>
+          <path class="join-arrow" d="M330 50 Q290 70 265 122"/>
+          <path class="join-arrow" d="M130 250 Q170 230 195 178"/>
+          <path class="join-arrow" d="M330 250 Q290 230 265 178"/>
+          <path class="join-arrow" d="M130 150 H178"/>
+          <path class="join-arrow" d="M330 150 H282"/>
+        </svg>
+      </div>
+      <div class="col-text">
+        <p class="lead">Toda unión fue un <strong><code>left join</code> validado</strong>: después de unir, se cuenta cuántas
+        llaves quedaron huérfanas.</p>
+        <div class="seal reveal"><span class="seal-big">0%</span> de huérfanos en pedidos ↔ artículos ↔ pagos ↔ reseñas ↔ clientes ↔ vendedores</div>
+        <p class="chart-note">Única excepción documentada: <strong>278 códigos postales de clientes</strong> y <strong>7 de vendedores</strong> sin
+        coordenadas en el catálogo de geolocalización (0.28%) — faltante semántico, no error de unión.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ S3 · PROTECCIÓN DE DATOS ════════════════════ -->
+<section class="panel section section--vault" id="proteccion" data-accent="violet" data-bg="assets/img/higgsfield-vault.webp">
+  <div class="block">
+    <p class="section-kicker">03 · Protección de datos</p>
+    <h2 class="section-title">Los datos como una bóveda</h2>
+    <p class="lead center">Siete mecanismos aplicados a lo largo del ciclo de vida del dato — desde la fuente anonimizada hasta el despliegue en producción.</p>
+  </div>
+
+  <div class="block block--pin" id="vault-pin">
+    <div class="vault-stage">
+      <div class="vault-step" data-vault="0">
+        <svg viewBox="0 0 24 24" class="icon icon--big" aria-hidden="true"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 20a7 7 0 0114 0M2.5 12.5l19-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h3>1 · Identificación de información sensible</h3>
+        <p>Inventario de riesgo sobre los 9 datasets: identidades de vendedores y clientes, códigos postales,
+        comentarios libres de reseñas (pueden contener nombres y teléfonos) y montos de pago. Cada campo se clasificó
+        antes de decidir su tratamiento.</p>
+      </div>
+      <div class="vault-step" data-vault="1">
+        <svg viewBox="0 0 24 24" class="icon icon--big" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <h3>2 · Enmascaramiento</h3>
+        <p>Las identidades viven como <strong>hashes irreversibles</strong> — la fuente llega anonimizada (nombres ficticios
+        de Game of Thrones para tiendas) y la plataforma nunca des-anonimiza:</p>
+        <div class="scramble-demo"><code id="scramble-id" data-scramble="3442f8959a84dea7ee197c632cb2df15">vendedor_id</code></div>
+      </div>
+      <div class="vault-step" data-vault="2">
+        <svg viewBox="0 0 24 24" class="icon icon--big" aria-hidden="true"><path d="M12 3v18M12 7l-4-2m4 2l4-2M12 13l-5-2.5M12 13l5-2.5M12 19l-4-2m4 2l4-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h3>3 · Poda de datos (data pruning)</h3>
+        <p>Solo viaja lo necesario: el catálogo de geolocalización pasó de <strong>1,000,163 a 19,015 filas</strong> (mediana
+        por código postal) y los textos libres de reseñas <strong>no se cargan</strong> a la plataforma — solo la calificación numérica.</p>
+      </div>
+      <div class="vault-step" data-vault="3">
+        <svg viewBox="0 0 24 24" class="icon icon--big" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 3v18M16 3v18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <h3>4 · Tejido de datos (data fabric)</h3>
+        <p>Una capa única de acceso: los 14 artefactos certificados se sirven desde un solo punto
+        (<code>backend/data/</code>) con rutas de solo lectura. Ningún consumidor toca los archivos fuente — todos ven
+        la misma versión validada del dato.</p>
+      </div>
+      <div class="vault-step" data-vault="4">
+        <svg viewBox="0 0 24 24" class="icon icon--big" aria-hidden="true"><path d="M6 4h12v7c0 4.5-2.7 7.5-6 9-3.3-1.5-6-4.5-6-9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 11.5l2 2 4-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>5 · Recorte de datos (trimming)</h3>
+        <p>Las columnas que no aportan al análisis se excluyen de las tablas canónicas: de 52 columnas crudas
+        a las estrictamente necesarias por motor. Menos superficie expuesta = menos riesgo.</p>
+      </div>
+      <div class="vault-step" data-vault="5">
+        <svg viewBox="0 0 24 24" class="icon icon--big" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 13.2V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h3>6 · Encripción</h3>
+        <p>Todo el tráfico viaja por <strong>HTTPS/TLS</strong> (Render y Vercel); la clave del agente de IA vive como
+        <strong>secreto del servidor</strong> — nunca en el repositorio, nunca en el navegador del visitante.</p>
+      </div>
+      <div class="vault-step" data-vault="6">
+        <svg viewBox="0 0 24 24" class="icon icon--big" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="4" width="7" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <h3>7 · Separación de datos</h3>
+        <p>Tres ambientes aislados: <strong>crudo</strong> (solo análisis local), <strong>limpio</strong> (capa canónica) y
+        <strong>servicio</strong> (los 14 artefactos del despliegue). Los datos crudos y este repositorio de trabajo
+        <strong>jamás se publican</strong> — el único repo público es la plataforma.</p>
+      </div>
+      <div class="vault-progress" aria-hidden="true"><span class="vp-dot" data-vp="0"></span><span class="vp-dot" data-vp="1"></span><span class="vp-dot" data-vp="2"></span><span class="vp-dot" data-vp="3"></span><span class="vp-dot" data-vp="4"></span><span class="vp-dot" data-vp="5"></span><span class="vp-dot" data-vp="6"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ S4 · ÉTICA ════════════════════ -->
+<section class="panel section" id="etica" data-accent="violet2" data-bg="assets/img/higgsfield-balance.webp">
+  <div class="block">
+    <p class="section-kicker">04 · Certificación de ética del uso de datos</p>
+    <h2 class="section-title">El modelo de justicia</h2>
+    <div class="cols">
+      <div class="col-text">
+        <p class="lead">Los datos están anonimizados: no hay género, edad ni origen étnico. El eje real de equidad es
+        <strong>geográfico</strong> — la región de Brasil del vendedor y del cliente.</p>
+        <p class="statement">«Que un vendedor del Norte no quede marcado como riesgoso <em>por su ubicación</em>,
+        y que las regiones alejadas reciban la misma ayuda <em>cuando de verdad la necesitan</em>.»</p>
+        <p>El principio rector: <strong class="accent-violet">igualdad de oportunidades</strong> — la ayuda llega con la misma
+        efectividad a quienes la necesitan, en todas las regiones.</p>
+      </div>
+      <div class="col-visual">
+        <svg viewBox="0 0 300 230" class="balanza" id="balanza" role="img" aria-label="Balanza de la justicia equilibrándose">
+          <g id="balanza-rot">
+            <path d="M150 30 V120" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="M60 55 H240" stroke="currentColor" stroke-width="3" stroke-linecap="round" id="balanza-beam"/>
+            <path d="M60 55 L40 110 H80 Z M240 55 L220 110 H260 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <text x="60" y="130" class="balanza-label" text-anchor="middle">Sudeste</text>
+            <text x="240" y="130" class="balanza-label" text-anchor="middle">Norte</text>
+          </g>
+          <path d="M110 150 H190 M130 150 V190 H170 V150" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="150" cy="30" r="6" fill="currentColor"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 class="section-title">La métrica de justicia</h2>
+    <div class="grid-2">
+      <div class="card chart-card">
+        <h4>Recall por región — con banda de tolerancia</h4>
+        <div class="chart" data-chart="recall" role="img" aria-label="Recall del modelo por región de Brasil con banda de tolerancia de 10 puntos porcentuales"></div>
+        <p class="chart-note">Entre los casos <em>verdaderos</em>, el modelo debe detectarlos a una tasa similar en cada región:
+        <strong>brecha máxima tolerada de 10 puntos porcentuales</strong> entre la mejor y la peor.</p>
+      </div>
+      <div class="col-text">
+        <div class="card metric-card reveal"><h4>Métrica principal</h4><p><strong>Igualdad de oportunidades:</strong> paridad del recall por región — en ambos motores (vendedores que sí abandonan; pedidos que sí llegan tarde).</p></div>
+        <div class="card metric-card reveal"><h4>Métrica complementaria</h4><p><strong>Paridad de falsas alarmas:</strong> que ninguna región acumule más avisos equivocados que otra.</p></div>
+        <div class="card metric-card reveal"><h4>Criterio operativo</h4><p>Medir ambas por región y exigir que la diferencia entre la mejor y la peor <strong>no supere 10 pp</strong>.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 class="section-title">Cinco sesgos potenciales, identificados de frente</h2>
+    <div class="grid-5 reveal-stagger" id="sesgos-grid"><!-- generado por JS desde OLIST.etica.sesgos --></div>
+  </div>
+
+  <div class="block">
+    <h2 class="section-title">Formas de medición — y por qué elegimos una</h2>
+    <div class="measure-table reveal-stagger">
+      <div class="card measure-col"><h4>Paridad demográfica</h4><p>Misma proporción de casos marcados por región, sin importar la realidad.</p><p class="measure-verdict measure-verdict--no">Descartada: ocultaría un problema logístico real del Nordeste.</p></div>
+      <div class="card measure-col measure-col--chosen"><span class="chosen-tag">Elegida</span><h4>Igualdad de oportunidades</h4><p>Mismo recall sobre los casos verdaderos en todas las regiones.</p><p class="measure-verdict measure-verdict--yes">Respeta la realidad y asegura que la ayuda llegue de forma equitativa.</p></div>
+      <div class="card measure-col"><h4>Igualdad de probabilidades</h4><p>Versión estricta: iguala recall <em>y</em> falsas alarmas a la vez.</p><p class="measure-verdict">Se vigila como complemento.</p></div>
+      <div class="card measure-col"><h4>Calibración por grupo</h4><p>Que un 70% de probabilidad signifique 70% real en cada región.</p><p class="measure-verdict">Verificación continua de los modelos calibrados.</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 class="section-title">Cómo se evalúa el sesgo</h2>
+    <ul class="checklist checklist--wide" data-checklist>
+      <li><svg viewBox="0 0 24 24" class="check" aria-hidden="true"><path class="check-path" d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Desglose por grupo:</strong> aciertos, falsas alarmas y casos marcados por región y categoría.</div></li>
+      <li><svg viewBox="0 0 24 24" class="check" aria-hidden="true"><path class="check-path" d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Brechas de equidad:</strong> diferencia mejor–peor región contra el umbral de 10 pp.</div></li>
+      <li><svg viewBox="0 0 24 24" class="check" aria-hidden="true"><path class="check-path" d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Pruebas contrafactuales:</strong> cambiar solo la región de un vendedor y observar si la predicción cambia injustamente.</div></li>
+      <li><svg viewBox="0 0 24 24" class="check" aria-hidden="true"><path class="check-path" d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Auditoría de proxies + monitoreo continuo:</strong> cuánto poder predictivo proviene de la geografía; re-evaluación con datos nuevos.</div></li>
+      <li><svg viewBox="0 0 24 24" class="check" aria-hidden="true"><path class="check-path" d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Revisión humana:</strong> que las decisiones no nieguen recursos a las regiones más desfavorecidas.</div></li>
+    </ul>
+    <p class="chart-note center reveal">El sesgo geográfico refleja desigualdades logísticas <em>reales</em> de Brasil:
+    el compromiso es que el modelo no las amplifique — y que la empresa las atienda en lugar de ocultarlas.</p>
+  </div>
+</section>
+
+<!-- ════════════════════ S5 · TRAZABILIDAD Y LINAJE ════════════════════ -->
+<section class="panel section" id="linaje" data-accent="blue2" data-bg="assets/img/higgsfield-delta.webp">
+  <div class="block">
+    <p class="section-kicker">05 · Trazabilidad y linaje de datos</p>
+    <h2 class="section-title">Cada cifra puede rastrearse hasta su origen</h2>
+    <p class="lead center">El linaje completo, de los CSVs crudos a la plataforma en producción. Desplázate para recorrerlo →</p>
+  </div>
+
+  <div class="lineage-pin" id="linaje-pin">
+    <div class="lineage-track" id="lineage-track">
+      <svg class="lineage-rail" preserveAspectRatio="none" viewBox="0 0 2400 8" aria-hidden="true"><path id="lineage-path" d="M0 4 H2400" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+      <div class="lstage" data-stage="1">
+        <span class="lstage-phase">Fase 1 · Origen</span>
+        <h3>9 CSVs crudos</h3>
+        <p><span class="num-inline">99,441</span> pedidos · <span class="num-inline">1,000,163</span> filas geo</p>
+        <span class="lstage-foot">EDA: inventario, nulos, integridad</span>
+      </div>
+      <div class="lstage" data-stage="2">
+        <span class="lstage-phase">Fase 1.5 · Limpieza</span>
+        <h3>Capa limpia</h3>
+        <p>geo <span class="num-inline">→ 19,015</span> · reseñas <span class="num-inline">−1,057</span> duplicados</p>
+        <span class="lstage-foot">outliers marcados, tipos corregidos</span>
+      </div>
+      <div class="lstage" data-stage="3">
+        <span class="lstage-phase">Fases 2–3 · Canónicas</span>
+        <h3>Tablas maestras</h3>
+        <p><span class="num-inline">3,095</span> vendedores · <span class="num-inline">96,470</span> entregas</p>
+        <span class="lstage-foot">KPIs + diagnóstico de drivers</span>
+      </div>
+      <div class="lstage" data-stage="4">
+        <span class="lstage-phase">Fase 4 · Modelos</span>
+        <h3>Motores .pkl</h3>
+        <p>A: AUC <span class="num-inline">0.785</span> · B: AUC <span class="num-inline">0.780</span></p>
+        <span class="lstage-foot">5 algoritmos por motor, calibrados</span>
+      </div>
+      <div class="lstage" data-stage="5">
+        <span class="lstage-phase">Fase 5 · Prescriptivo</span>
+        <h3>Cola de acciones</h3>
+        <p><span class="num-inline">370</span> vendedores · <span class="num-inline">7</span> acciones · <span class="num-inline">1,794</span> pedidos salvables</p>
+        <span class="lstage-foot">determinístico y auditable, sin IA</span>
+      </div>
+      <div class="lstage" data-stage="6">
+        <span class="lstage-phase">Fase 6 · Plataforma</span>
+        <h3>Producción</h3>
+        <p><span class="num-inline">11</span> endpoints · <span class="num-inline">12</span> rutas · agente con evidencia</p>
+        <span class="lstage-foot">Render + Vercel, solo lectura</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 class="section-title">El candado: validación anti-drift al arranque</h2>
+    <div class="cols">
+      <div class="col-text">
+        <p class="lead">La plataforma <strong>se niega a arrancar</strong> si un solo artefacto no coincide con el linaje
+        esperado. Al iniciar, verifica los conteos de cada archivo certificado contra el manifiesto.</p>
+        <p>Si alguien altera un CSV, recorta filas o sube una versión vieja, el despliegue falla <em>antes</em> de servir
+        una sola cifra equivocada. La trazabilidad no es un documento: <strong>es código que se ejecuta</strong>.</p>
+      </div>
+      <div class="card drift-card">
+        <h4>Manifiesto de artefactos (verificación en vivo)</h4>
+        <ul class="drift-list" id="drift-list"><!-- generado por JS desde OLIST.plataforma.antiDrift --></ul>
+        <div class="drift-verdict" id="drift-verdict"><svg viewBox="0 0 24 24" class="check" aria-hidden="true"><path class="check-path" d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Linaje validado — la plataforma arranca</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ S6 · CIERRE ════════════════════ -->
+<section class="panel cierre" id="cierre" data-bg="assets/img/higgsfield-dawn.webp">
+  <canvas id="particles-cierre" class="particles" aria-hidden="true"></canvas>
+  <div class="cierre-inner">
+    <h2 class="cierre-title reveal">La cadena, cortada</h2>
+    <div class="chain chain--solved" id="chain-solved">
+      <div class="chain-node"><h3>Entrega tarde</h3></div>
+      <div class="chain-cut"><svg class="chain-link" viewBox="0 0 80 24" aria-hidden="true"><path class="chain-path" d="M4 12 H64 M58 5 L68 12 L58 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cut-badge">B1 · B2</span></div>
+      <div class="chain-node"><h3>Reseña mala</h3></div>
+      <svg class="chain-link" viewBox="0 0 80 24" aria-hidden="true"><path class="chain-path" d="M4 12 H64 M58 5 L68 12 L58 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="chain-node"><h3>Menos ventas</h3></div>
+      <div class="chain-cut"><svg class="chain-link" viewBox="0 0 80 24" aria-hidden="true"><path class="chain-path" d="M4 12 H64 M58 5 L68 12 L58 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cut-badge">A1 – A5</span></div>
+      <div class="chain-node chain-node--saved"><h3>Retención</h3></div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="num" data-count="370">0</span><span class="hstat-label">vendedores en cola de retención</span></div>
+      <div class="hstat"><span class="num" data-count="1794">0</span><span class="hstat-label">pedidos salvables</span></div>
+      <div class="hstat"><span class="num" data-count="140" data-suffix="%">0</span><span class="hstat-label">ROI año 1</span></div>
+      <div class="hstat"><span class="num" data-count="5">0</span><span class="hstat-label">meses de payback</span></div>
+    </div>
+    <div class="cierre-cta reveal">
+      <a class="btn-live" href="https://olist-analytics.vercel.app" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" class="icon-inline" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 3.5c2.8 2.4 4 5.2 4 8.5s-1.2 6.1-4 8.5c-2.8-2.4-4-5.2-4-8.5s1.2-6.1 4-8.5z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        Ver la plataforma en vivo
+      </a>
+      <div class="qr-wrap" id="qr-wrap" aria-label="Código QR hacia la plataforma en vivo"></div>
+    </div>
+    <p class="cierre-gracias reveal">Gracias.</p>
+    <p class="cierre-foot reveal">Proyecto académico · Dataset público de Olist (2016–2018), identidades anonimizadas ·
+    Las cifras provienen de los artefactos generados en las fases 1–6.</p>
+  </div>
+</section>
+
+</div><!-- /smooth-content -->
+</div><!-- /smooth-wrapper -->
+
+<noscript><p style="padding:2rem;text-align:center">Esta presentación necesita JavaScript para las animaciones y gráficas.</p></noscript>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/ScrollSmoother.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script src="assets/vendor/DrawSVGPlugin.min.js"></script>
+<script src="assets/vendor/echarts.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
